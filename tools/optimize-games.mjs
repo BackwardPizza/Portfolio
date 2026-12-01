@@ -109,6 +109,10 @@ for (const id of fs.readdirSync(GAMES_DIR).sort()) {
   const engineDir = path.join(ENGINE_DIR, engineId);
 
   log(`• ${id}: Godot-motor ${engineId}`);
+  if (fs.readFileSync(js, "latin1").includes("template_debug")) {
+    log(`  ADVARSEL: ${id} er eksportert med «Export With Debug» PÅ. Den får da en egen debug-motor (~38 MB)`);
+    log(`  i stedet for å dele med de andre spillene. Eksporter på nytt med debug AV og kjør skriptet igjen.`);
+  }
 
   if (!fs.existsSync(engineDir) && !planned.has(engineId)) {
     planned.add(engineId);

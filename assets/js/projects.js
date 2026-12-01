@@ -47,5 +47,14 @@ window.PROJECTS = [
     game: "games/small-fellas/index.html",
     aspectRatio: "16 / 9",
     info: ""
+  },
+  {
+    id: "robot-game",
+    title: "Robot Game",
+    description: "Description coming soon.",
+    image: "assets/images/robot-game.jpg",
+    game: "games/robot-game/index.html",
+    aspectRatio: "16 / 9",
+    info: ""
   }
 ];
