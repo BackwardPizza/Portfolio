@@ -38,5 +38,14 @@ window.PROJECTS = [
     game: "games/prosjekt-1/index.html",
     aspectRatio: "16 / 9",
     info: ""
+  },
+  {
+    id: "small-fellas",
+    title: "Small Fellas",
+    description: "An incredible game about a small fella finding his way through life.",
+    image: "",
+    game: "games/small-fellas/index.html",
+    aspectRatio: "16 / 9",
+    info: ""
   }
 ];
