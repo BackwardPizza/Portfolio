@@ -1,0 +1,396 @@
+/* ==========================================================
+   Game Projects – stilark
+   Mørk, rolig palett i grått og sort.
+   Endre fargene her for å justere hele siden.
+   ========================================================== */
+
+:root {
+  --bg: #141312;            /* sort bakgrunn */
+  --bg-top: #1f1e1c;        /* mørkegrå toning øverst */
+  --surface: #1c1b19;       /* bak bilder og spill */
+  --line: rgba(236, 233, 225, 0.08);
+  --text: #ece9e1;          /* varm off-white */
+  --muted: #a19e96;
+  --faint: #6b6862;
+  --accent: #d97757;        /* brukes sparsomt */
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --maxw: 1240px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --radius: 6px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  background:
+    radial-gradient(1400px 700px at 50% -260px, var(--bg-top) 0%, rgba(31, 30, 28, 0) 70%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+
+[hidden] { display: none !important; }
+
+::selection { background: rgba(217, 119, 87, 0.35); color: var(--text); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--maxw) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---------- Forside: tittel ---------- */
+
+.hero {
+  padding: clamp(88px, 16vw, 180px) 0 clamp(40px, 6vw, 72px);
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 8.5vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.hero-meta {
+  margin: 28px 0 0;
+  color: var(--faint);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ---------- Forside: prosjektliste ---------- */
+
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(56px, 9vw, 120px) 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Annethvert prosjekt speilvendes for rytme.
+   Kolonnene byttes også, så bildet alltid får samme bredde. */
+.project:nth-child(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.project:nth-child(even) .project-media { order: 2; }
+
+.project-media {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.media img,
+.media .placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 1.1s var(--ease), filter 1.1s var(--ease);
+}
+
+.media img { object-fit: cover; filter: saturate(0.92); }
+
+.project-media:hover .media img,
+.project-media:hover .placeholder {
+  transform: scale(1.035);
+}
+.project-media:hover .media img { filter: saturate(1); }
+
+/* Plassholder til bilder kommer */
+.placeholder {
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  background:
+    radial-gradient(120% 90% at 18% 10%, #2a2926 0%, rgba(42, 41, 38, 0) 60%),
+    radial-gradient(90% 80% at 90% 100%, #1f1d1b 0%, rgba(31, 29, 27, 0) 70%),
+    #171615;
+}
+
+.placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(236, 233, 225, 0.05);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.placeholder-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vw, 3.4rem);
+  line-height: 1.1;
+  text-align: center;
+  color: rgba(236, 233, 225, 0.16);
+  letter-spacing: -0.01em;
+}
+
+.project-body { max-width: 30rem; }
+
+.project-index {
+  display: block;
+  color: var(--faint);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-title {
+  margin: 18px 0 16px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.project-desc {
+  margin: 0 0 36px;
+  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+/* ---------- Knapper ---------- */
+
+.btn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.95em 1.7em 0.95em 1.4em;
+  border-radius: 999px;
+  background: var(--text);
+  color: #141312;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.btn-play svg { width: 1em; height: 1em; fill: currentColor; }
+
+.btn-play:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.7em 1.2em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.btn-ghost svg { width: 1.05em; height: 1.05em; }
+
+.btn-ghost:hover {
+  color: var(--text);
+  border-color: rgba(236, 233, 225, 0.3);
+}
+
+/* ---------- Spillside ---------- */
+
+.game-nav {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: color 0.25s var(--ease);
+}
+
+.back-link svg { width: 1.1em; height: 1.1em; transition: transform 0.25s var(--ease); }
+.back-link:hover { color: var(--text); }
+.back-link:hover svg { transform: translateX(-3px); }
+
+/* Spillet, tittelen og knappen deler samme bredde, så kantene står på linje.
+   Bredden følger skjermhøyden, men blir aldri smalere enn 720px
+   (eller hele bredden på små skjermer). */
+.stage-inner {
+  --ratio: 1.7778;
+  --min-width: 720px;
+  width: min(100%, max(var(--min-width), calc((100vh - 200px) * var(--ratio))));
+  width: min(100%, max(var(--min-width), calc((100svh - 200px) * var(--ratio))));
+  margin: 0 auto;
+}
+
+.frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 50px 100px -50px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--line);
+}
+
+.frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.frame-notice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10%;
+  text-align: center;
+  color: var(--muted);
+  background:
+    radial-gradient(120% 90% at 18% 10%, #22211f 0%, rgba(34, 33, 31, 0) 60%),
+    #111;
+}
+
+.frame-notice p { margin: 0; max-width: 34rem; line-height: 1.7; }
+
+.game-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.game-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.game-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(24px, 5vw, 80px);
+  margin-top: clamp(96px, 16vw, 200px);
+  padding: 56px 0 clamp(96px, 14vw, 180px);
+  border-top: 1px solid var(--line);
+}
+
+.game-info-label {
+  margin: 0;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.game-info-text p {
+  margin: 0 0 1.2em;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* ---------- Bunntekst ---------- */
+
+.site-footer {
+  padding-top: 40px;
+  padding-bottom: 48px;
+  color: var(--faint);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.projects { border-bottom: 1px solid var(--line); }
+
+/* ---------- Inntoning ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Mobil og nettbrett ---------- */
+
+@media (max-width: 860px) {
+  .project {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .project:nth-child(even) .project-media { order: 0; }
+  .project-body { max-width: none; }
+  .project-desc { margin-bottom: 28px; }
+
+  .game-info { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .game-head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

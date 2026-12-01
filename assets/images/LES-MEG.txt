@@ -1,0 +1,2 @@
+Legg prosjektbilder her (helst 16:9, f.eks. 1600x900).
+Skriv filnavnet i "image"-feltet i assets/js/projects.js.
