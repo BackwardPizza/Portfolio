@@ -56,5 +56,14 @@ window.PROJECTS = [
     game: "games/robot-game/index.html",
     aspectRatio: "16 / 9",
     info: ""
+  },
+  {
+    id: "pokepath",
+    title: "PokePath",
+    description: "Description coming soon.",
+    image: "assets/images/pokepath.jpg",
+    game: "games/pokepath/index.html",
+    aspectRatio: "16 / 9",
+    info: ""
   }
 ];

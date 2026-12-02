@@ -77,8 +77,12 @@ Rekkefølgen i lista er rekkefølgen på forsiden. Spill per 2026-12-02 (begge G
 - **StarForger** (`prosjekt-1`), bilde `starforger.jpg`. Beskrivelsen og info-teksten er fortsatt plassholdere.
 - **Small Fellas** (`small-fellas`), bilde `small-fellas.jpg`. Beskrivelse: «An incredible game about a small fella finding his way through life.»
 - **Robot Game** (`robot-game`), bilde `robot-game.jpg`, 3D. Arbeidstittel, så navnet kan endres. Beskrivelsen er en plassholder.
-  NB: Ble 2026-12-02 eksportert med debug PÅ og har derfor egen motor `godot-4.7-stable-63c1321b` (debug). Skal eksporteres
-  på nytt med debug AV, og deretter kan den motormappen slettes.
+- **PokePath** (`pokepath`), prosjektnavn i Godot «PokePath», uten bilde. Beskrivelsen er en plassholder. Lagrer data i `user://`
+  (IndexedDB). Ble 2026-12-02 publisert med kjente feil: flyttede filer under `res://HUD/Assets/` og `res://Enemy/enemy_data.gd`
+  gjør at veske- og pokedex-knappene, team-visningen og Pelipper-fienden mangler ressurser eller skript.
+
+**Lagring (`user://`) på nett:** Alle spillene deler origin `backwardpizza.github.io`, og Godot skiller lagringer på
+prosjektnavnet (`application/config/name`). Prosjektnavnene må derfor være unike, og bytter man prosjektnavn, mister man gamle lagringer.
 
 ### Slik virker sidene
 - **Forsiden (`home.js`)** sender en `HEAD`-forespørsel til hvert `game`. **Bare prosjekter der
@@ -217,7 +221,8 @@ npx http-server -p 8000 -c-1
 ## 8. Ideer og ting som gjenstår
 
 - [ ] Ekte beskrivelse og info-tekst for StarForger, info-tekst for Small Fellas, og beskrivelse og info for Robot Game
-- [ ] Eksporter Robot Game på nytt uten debug, kjør skriptet og slett `engine/godot-4.7-stable-63c1321b/`
+- [x] Robot Game eksportert på nytt uten debug, og debug-motoren er slettet (2026-12-02)
+- [ ] PokePath: rett de flyttede filene (se over) og eksporter på nytt
 
 **Bytte navn på et spill:** Endre bare `title` i projects.js. Id-en og mappenavnet kan stå som de er.
 Skal adressen også endres: gi mappen i `games/` og bildet nytt navn, og oppdater `id`, `game` og `image`. Gamle lenker til `game.html?id=<gammel>` slutter da å virke.
